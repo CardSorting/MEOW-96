@@ -1,0 +1,346 @@
+<!-- [LAYER: UI] -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MEOW96 — Independent Storefronts, Direct Stripe Payouts</title>
+    <meta
+      name="description"
+      content="Own your branded MEOW96 storefront on your custom domain. Sell physical goods, local pickup and delivery, digital downloads, variants, bundles, and gift cards with direct Stripe payouts."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="MEOW96" />
+    <meta name="application-name" content="MEOW96" />
+    <meta name="theme-color" content="#ea580c" />
+    <meta name="msvalidate.01" content="111559C0DADBDDF1CD003D81A7CC66EE" />
+    <link rel="canonical" href="https://galx.ai/" />
+    <link rel="alternate" hreflang="en" href="https://galx.ai/" />
+    <link rel="alternate" hreflang="x-default" href="https://galx.ai/" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+    <link rel="search" type="application/opensearchdescription+xml" title="Search GALX Marketplace &amp; Games" href="/opensearch.xml" />
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
+    <link rel="alternate" type="text/plain" title="LLMs-Full.txt" href="/llms-full.txt" />
+    <link rel="alternate" type="application/json" title="GEO Facts JSON" href="/geo-facts.json" />
+    <link rel="alternate" type="application/json" title="2026 Open Benchmarks JSON" href="/benchmarks.json" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <!-- Google tag (gtag.js) — consent-gated on storefront routes -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      (function () {
+        var id = "G-541C6XYWPZ";
+        var path = (window.location && window.location.pathname) || "/";
+        var isStorefront = path === "/store" || path.indexOf("/store/") === 0;
+        var isPrivateApp =
+          path === "/console" ||
+          path.indexOf("/console/") === 0 ||
+          path === "/galx/admin" ||
+          path.indexOf("/galx/admin/") === 0 ||
+          path === "/setup" ||
+          path.indexOf("/setup/") === 0;
+        var saveData = Boolean(
+          window.navigator && window.navigator.connection && window.navigator.connection.saveData
+        );
+        var hasConsent = !isStorefront && !isPrivateApp && !saveData;
+        if (isStorefront) {
+          try {
+            var segs = path.split("/").filter(Boolean);
+            var slug = segs[1] || "";
+            var raw = slug ? window.localStorage.getItem("galx_cookie_consent:" + slug) : null;
+            if (raw) {
+              var parsed = JSON.parse(raw);
+              hasConsent = Boolean(parsed && parsed.analytics === true);
+            }
+          } catch (_err) {
+            hasConsent = false;
+          }
+        }
+        gtag("consent", "default", {
+          analytics_storage: hasConsent ? "granted" : "denied",
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied",
+        });
+        if (hasConsent) {
+          var s = document.createElement("script");
+          s.async = true;
+          s.src = "https://www.googletagmanager.com/gtag/js?id=G-541C6XYWPZ";
+          document.head.appendChild(s);
+          gtag('js', new Date());
+          gtag('config', 'G-541C6XYWPZ', { send_page_view: false });
+          window.__galxGaLoaded = true;
+        }
+      })();
+    </script>
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="MEOW96" />
+    <meta property="og:title" content="MEOW96 — Playful Independent Storefronts &amp; Direct Payouts" />
+    <meta
+      property="og:description"
+      content="Own your branded MEOW96 storefront on your custom domain. Sell physical goods, local pickup, digital downloads, playable micro-apps, and memberships with 0%–2% direct fees."
+    />
+    <meta property="og:url" content="https://galx.ai/" />
+    <meta property="og:image" content="https://galx.ai/og-image.png" />
+    <meta property="og:image:secure_url" content="https://galx.ai/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="GALX — Own your storefront. Keep more of every sale." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MEOW96 — Playful Independent Storefronts &amp; Direct Payouts" />
+    <meta
+      name="twitter:description"
+      content="Own your branded MEOW96 storefront on your custom domain. Sell physical goods, local pickup, digital downloads, playable micro-apps, and memberships with 0%–2% direct fees."
+    />
+    <meta name="twitter:image" content="https://galx.ai/og-image.png" />
+    <meta name="twitter:image:alt" content="MEOW96 — Own your storefront. Keep more of every sale." />
+    <script id="galx-primary-jsonld" type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://galx.ai/#organization",
+            "name": "GALX",
+            "alternateName": ["GALX.ai", "GALXAI", "HEAV3NS Federated Inference Fabric"],
+            "url": "https://galx.ai/",
+            "logo": "https://galx.ai/og-image.png",
+            "description": "Independent storefront platform with direct Stripe Connect payouts (0%–2% direct fees), playable browser micro-apps, local delivery routes, and the GALXAI Rust + Cloudflare Edge federated AI inference gateway.",
+            "knowsAbout": [
+              "Creator Commerce",
+              "Direct Stripe Connect Payouts",
+              "Trading Card Storefronts",
+              "Playable WebAssembly and Three.js Micro-Apps",
+              "Local Pickup and Self-Delivery Routes",
+              "Generative Engine Optimization (llms.txt)",
+              "Federated LLM Inference Gateways",
+              "Single-Flight Request Coalescing"
+            ],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "customer support",
+              "email": "support@galx.ai",
+              "url": "https://galx.ai/terms"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://galx.ai/#website",
+            "name": "GALX",
+            "alternateName": ["GALX.ai", "GALXAI"],
+            "url": "https://galx.ai/",
+            "publisher": { "@id": "https://galx.ai/#organization" },
+            "description": "Own your branded storefront on galx.ai or your custom domain. Sell physical goods, local pickup, digital downloads, and memberships with 0%–2% direct fees.",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://galx.ai/discover?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "GALX",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "url": "https://galx.ai/",
+            "screenshot": "https://galx.ai/og-image.png",
+            "featureList": [
+              "0%–2% direct storefront fees with Stripe Connect Express payouts",
+              "4.5% flat organic marketplace discovery (/discover)",
+              "AI Photo-to-Listing & graduated TCG bulk catalog publishing ($0.005/card at scale)",
+              "Playable capability-sandboxed HTML5, WebAssembly & Three.js browser micro-apps",
+              "Persistent HD audio/video player dock & interactive EPUB/PDF eBook reader",
+              "Local pickup windows, self-delivery driver routes with PIN handoff & Uber Direct",
+              "19 full-parity languages including native Arabic RTL & WCAG 2.1 AA",
+              "Built-in SEO, GEO (llms.txt), and Zenith SRM A/B experimentation",
+              "GALXAI OpenAI-compatible Rust edge inference gateway with JoyRide selective reuse"
+            ],
+            "offers": {
+              "@type": "AggregateOffer",
+              "lowPrice": "0",
+              "highPrice": "299",
+              "priceCurrency": "USD",
+              "offerCount": "5"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://galx.ai/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is GALX right for me if I'm not a tech company or an established brand?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. You don't need to be a big business, a developer, or a known brand—if you have something you care about sharing or selling, GALX gives you a welcoming storefront so you can focus on your work."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I get started, and can I try things out privately first?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Start anytime with zero approval process—pick your store address on the $0/mo Starter plan and keep everything as a private draft while you explore. Add your items and connect Stripe Express for payouts whenever it feels ready."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What does GALX take care of for me, and what do I handle myself?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "GALX handles the technical pieces—your storefront, Stripe Checkout, file delivery, and media hosting. You guide the creative and human side: what you offer, your pricing, fulfillment, and caring for your customers."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is the difference between my independent storefront and the GALX Marketplace?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Your branded storefront (galx.ai/store/you or your own domain) is where buyers purchase directly from you at 0%–2% with zero algorithm limits. You can also choose to appear on GALX Marketplace (/discover, 4.5% fee on marketplace orders) to reach new shoppers while keeping direct buyer relationships."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I need an existing website, a developer, a large inventory, or a paid plan to start?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Start with the essentials on the free $0/mo Starter plan (up to 15 items, $0 drafts and edits) with zero coding or existing website needed—and only turn on extras like custom domains, memberships, or local pickup when they're helpful to you."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do Stripe payouts, storefront fees, and listing costs compare to Shopify, Etsy, and Gumroad?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "All customer payments go directly through Stripe Checkout to your connected Stripe Connect Express account (40+ countries) with no arbitrary marketplace reserve holds. Direct storefront sales carry your plan rate: Starter ($0/mo) 2%, Global ($9/mo) 1%, Growth ($29/mo) 0.5%, and Studio ($79/mo) or Enterprise 0%—versus Gumroad's 10% flat cut or Shopify's $39+/mo plus paid apps. Marketplace-discovered orders on /discover carry 4.5% (below Etsy's 6.5% + Offsite Ads), and graduated first-publish listing fees scale from $0.15 down to $0.005 at 10,001+ items while drafts and edits are always $0."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What can I sell on GALX — physical goods, digital downloads, art, memberships, and more?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Every GALX storefront lets you sell physical products, instant digital downloads, artwork, archival prints, EPUB/PDF eBooks, HD audio and video streams, interactive browser micro-apps, paid direct messages, and recurring membership tiers—all in one unified cart and customer account, with shipping automatically waived for digital-only orders."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I own my custom domain, catalog, and customer relationships with zero lock-in?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Your store supports custom domains with SSL (Global plan and above), branded short links, contactless NFC tap-to-shop cards, full CSV catalog and order exports, and direct customer messaging records—so you never lose access to your customers or depend entirely on someone else's marketplace."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I need to buy a $350 theme or hire a developer to customize my storefront?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. GALX includes fast, Core Web Vitals-optimized storefront themes, a community theme marketplace, and optional live scoped CSS overlays so you can match your identity and brand without paying for bloated third-party themes or hiring a developer."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does GALX handle refunds, digital access, languages (19 + RTL), and store safety?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "GALX verifies Stripe and Adyen payment webhooks cryptographically, reconciles refunds and disputes automatically, and revokes digital download, eBook, media, or micro-app entitlements in real time. Every storefront also ships 19 full-parity languages (including native Arabic RTL), WCAG 2.1 AA accessibility, Copyright/DMCA policies, mutual DM blocking, and anti-impersonation warnings at $0 extra."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does fulfillment work for carrier shipping, local pickup windows, self-delivery, and Uber Direct?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You decide how customers receive what they purchase. Ship via standard carriers with one-click Pirate Ship CSV exports for discounted labels, offer timezone-aware local pickup windows with slot capacity limits, run self-delivery routes with driver links and PIN-verified handoff, or dispatch couriers via Uber Direct—avoiding 25%–30% delivery-app commissions."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do the AI Photo-to-Listing Wizard and bulk catalog uploads work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Upload one product photo or a full batch of merchandise or trading cards inside your console, and our batch-wizard extracts titles, categories, conditions, and pricing suggestions automatically. First-publish listing fees scale down as your catalog grows ($0.15 for items 1–100 down to $0.005 for 10,001+, so 10,000 cards cost $195 instead of $1,500), drafts and edits are always $0, and you can export ready-to-upload CSVs for TCGplayer and eBay."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I sell interactive browser micro-apps, eBooks, and HD media streams natively?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Every storefront includes capability-sandboxed HTML5, WebAssembly (WASM), and Three.js micro-apps (/store/:slug/apps) with Stripe checkout and signed entitlement tokens, built-in PDF/EPUB eBook reading (/store/:slug/ebooks), and persistent HD audio and video streaming (/store/:slug/media)—with zero external app hosting or extra plugins needed."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What built-in SEO, GEO (llms.txt), and Zenith analytics tools are included?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Every storefront includes edge-rewritten Open Graph and canonical tags, Schema.org Product/Offer/FAQ JSON-LD, sitemap.xml, robots.txt, Atom/RSS/JSON feeds, and per-storefront llms.txt for AI search engines (ChatGPT Search, Perplexity, Claude) at $0 extra. Inside the console, Zenith Commerce Intelligence runs deterministic SEO/GEO readiness audits and Sample Ratio Mismatch (SRM)-guarded A/B experiments."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is GALXAI's Federated AI Inference Gateway, JoyRide™ reuse, and simulation engine?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "For developers and AI teams, GALXAI also offers an OpenAI-compatible Rust + Cloudflare Edge AI gateway replacing OpenRouter, LiteLLM, or Portkey. Single-Flight coalescing collapses duplicate concurrent prompts, JoyRide™ selective reuse cuts redundant token spend by 30%–70%, Direct Bypass streams uncached SSE with <10ms edge overhead, and our deterministic simulation engine models provider failover and token savings before going live."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does GALX protect checkout reliability, API keys, customer data, and AI spend?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "For viral drops, GALX uses a Rust checkout admission controller, stable Stripe PaymentIntent idempotency keys across retries, and partitioned ledger lanes to prevent overselling and duplicate charges. For AI gateway teams, provider keys are encrypted per tenant in an AES-256-GCM AEAD credential vault while Economic Containment enforces hard per-tenant spend caps and Cloudflare Durable Object rate limits."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M9 11l7-4 7 4-7 4-7-4zm0 5l7 4 7-4m-14 5l7 4 7-4' stroke='%23ffffff' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body class="bg-background text-foreground antialiased selection:bg-primary/15 selection:text-primary">
+    <div id="root"></div>
+    <noscript>
+      <main>
+        <h1>GALX — Own your storefront. Keep more of every sale.</h1>
+        <p>Sell physical goods, local pickup, digital downloads, and memberships from one branded store you control — with direct Stripe payouts, built-in SEO and conversion tools, and 0%–2% direct platform fees.</p>
+        <nav aria-label="GALX Public Directory">
+          <a href="/pricing">Pricing &amp; 0%–2% Fees</a> ·
+          <a href="/play">Play Browser Games &amp; Micro-Apps</a> ·
+          <a href="/sell">Sell on GALX</a> ·
+          <a href="/compare">Compare Platforms Matrix</a> ·
+          <a href="/versus">3-Way Platform Showdowns</a> ·
+          <a href="/engines">Game Engines (Godot / WASM / Three.js)</a> ·
+          <a href="/countries">Global Markets (40+ Countries · 19 Languages)</a> ·
+          <a href="/templates">Free Storefront Templates</a> ·
+          <a href="/benchmarks">2026 Benchmarks &amp; Open Data</a> ·
+          <a href="/solutions">Solutions by Industry</a> ·
+          <a href="/tools">Free Fee &amp; ROI Calculators</a> ·
+          <a href="/migrate">Zero-Downtime Migration Playbooks</a> ·
+          <a href="/glossary">Commerce &amp; AI Glossary</a> ·
+          <a href="/alternatives">Compare Alternatives</a> ·
+          <a href="/discover">Discover Storefronts &amp; Playable Apps</a> ·
+          <a href="/blog">Engineering &amp; Commerce Blog</a> ·
+          <a href="/sitemap.xml">Sitemap</a> ·
+          <a href="/llms.txt">LLMs.txt</a> ·
+          <a href="/llms-full.txt">LLMs-Full.txt</a> ·
+          <a href="/geo-facts.json">GEO Facts JSON</a> ·
+          <a href="/benchmarks.json">Benchmarks JSON</a>
+        </nav>
+      </main>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

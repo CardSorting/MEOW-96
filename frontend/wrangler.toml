@@ -1,0 +1,9 @@
+# [LAYER: UI]
+name = "galxai"
+compatibility_date = "2026-11-01"
+preview_urls = false
+pages_build_output_dir = "dist"
+
+[[services]]
+binding = "GALXAI_API"
+service = "galxai-edge-fabric"

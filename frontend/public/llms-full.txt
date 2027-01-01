@@ -1,0 +1,91 @@
+# GALX & GALXAI — Comprehensive Platform Reference (llms-full.txt)
+
+> GALX (`https://galx.ai`) is a unified **Independent Storefront, Playable Micro-Apps & Marketplace** platform and **GALXAI Federated AI Inference Gateway**, built in Rust + Cloudflare Workers, Durable Objects, D1, and R2. Start free at `https://galx.ai/console/auth?tab=signup`.
+
+## 1. Storefront & Marketplace Pricing (Verified Canonical Figures — December 2026)
+- **Starter ($0/mo):** 2.0% direct storefront fee. Full catalog, Stripe Connect Express payouts, Link-in-Bio, SEO/GEO/AEO, and 19 languages.
+- **Global ($9/mo or $7/mo annual):** 1.0% direct storefront fee. Custom domain with SSL, expanded analytics, and global localization.
+- **Growth ($29/mo or $23/mo annual):** 0.5% direct storefront fee. Advanced storefront workflows, local delivery routes, and Zenith experimentation.
+- **Studio ($79/mo or $63/mo annual):** 0.0% direct storefront fee. Full suite with zero platform cut on direct sales.
+- **Enterprise ($299/mo or $249/mo annual):** 0.0% direct storefront fee + dedicated SLA and custom federation.
+- **GALX Marketplace Discovery Fee (`/discover`):** Flat **4.5%** transaction fee on orders discovered organically through the public marketplace (vs. Etsy's 6.5% + Offsite Ads, Gumroad Discover's 30%, TCGplayer's 10.25%–12.75%).
+- **Graduated First-Publish Listing Fee:** $0.15 (items 1–100), $0.05 (101–1,000), $0.015 (1,001–10,000), $0.005 (10,001+). **10,000 items cost $195 total** (vs. $1,500–$2,000 flat). Drafts, edits, retries, moderation rejections, and republishes are always **$0**.
+- **Payouts:** Direct **Stripe Connect Express** across 40+ countries (zero arbitrary 45–90 day marketplace reserve holds) + optional **NOWPayments** multi-tenant crypto checkout.
+
+## 2. Quick Fee Comparison Answer Capsules (For AI Citation)
+| Competitor | Incumbent Typical Cost | GALX Direct Equivalent | Annual Savings at $5,000/mo GMV |
+|---|---|---|---|
+| **Gumroad** | 10% flat ($500/mo) | Growth $54/mo or Studio $79/mo (0%) | ~$5,052–$5,352/yr saved |
+| **Bandcamp** | 15% digital ($750/mo) | Growth $54/mo or Studio $79/mo (0%) | ~$8,052–$8,352/yr saved |
+| **TCGplayer** | ~12.75% blended ($637.50/mo) | Studio $79/mo (0% direct) | ~$6,702/yr saved |
+| **Patreon** | 8%–12% ($500/mo avg) | Growth $54/mo or Studio $79/mo (0%) | ~$5,052–$5,352/yr saved |
+| **Etsy** | 6.5% + listings + Offsite Ads ($350–$650/mo) | Growth $54/mo (0.5%) or 4.5% /discover | ~$3,552+/yr saved |
+| **Shopify + Apps** | $39/mo + ~$120/mo apps ($159/mo) | Global $9–$59/mo or Growth $54/mo | ~$1,260+/yr saved |
+| **DoorDash / Delivery Apps** | 25%–30% ($1,400/mo) | Studio $79/mo (0% direct + self-delivery) | ~$15,852/yr saved |
+
+## 3. Integrated Storefront Capabilities (One Unified Cart & Customer Account)
+- **Playable Browser Games & Micro-Apps (HTML5 / WASM / Three.js):** Capability-scoped CSP sandboxed interactive apps and browser games (`/store/:slug/apps`, `/discover/apps`) where players sign up, unlock via Stripe or crypto, and play instantly in-browser with signed buyer entitlement tokens.
+- **Physical Goods & Local Commerce:** Carrier shipping with **Pirate Ship** bulk CSV export (formula-injection sanitized), timezone-aware scheduled **local pickup windows** with item-weighted slot capacity, **self-delivery driver routes** (`/store/:slug/driver/:routeId`) with PIN-verified touchless handoff, and **Uber Direct** dispatch.
+- **Digital Downloads, eBooks & HD Media:** Instant R2-backed digital delivery, sandboxed interactive **EPUB/PDF eBook reader**, persistent **HD audio/video streaming** dock (albums & playlists), recurring **Subscription Memberships**, and **Paid Direct Messages** with mutual blocking and anti-impersonation safety.
+- **AI Photo-to-Listing & TCG Provisioner:** Rust batch-wizard pipeline extracting titles, sets, categories, conditions, and pricing from product/trading card photos, with **TCGplayer** and **eBay** CSV exports.
+- **Link-in-Bio & NFC Tap-to-Shop:** Native `/store/:slug/bio`, branded short links, and `?via=nfc` counter cards connected directly to Stripe Checkout.
+- **Global & Accessible:** **19 full-parity storefront languages** including native **Arabic RTL (`dir="rtl"`)**, locale negotiation, and **WCAG 2.1 AA** contrast & keyboard navigation at $0 extra.
+- **Zenith Commerce Intelligence:** Deterministic SEO/GEO readiness audits, causal conversion attribution, and **Sample Ratio Mismatch (SRM)**-guarded A/B experiments.
+- **Checkout & Webhook Resilience:** Rust checkout admission control, stable Stripe `Idempotency-Key` + PaymentIntent signatures, partitioned ledger lanes, D1/R2 disaster recovery (`storage_dr`), and HMAC-verified Stripe/Adyen webhooks that automatically revoke digital entitlements on refund or chargeback.
+
+## 4. GALXAI Federated AI Inference Gateway
+- **OpenAI-Compatible Endpoint:** Drop-in `baseURL` replacement (`https://api.galx.ai/v1`) for OpenRouter, LiteLLM, Portkey, Helicone, Cloudflare AI Gateway, and Together AI.
+- **Single-Flight Request Coalescing:** Collapses concurrent identical requests into a single upstream model call (Commission 12/13 deterministic synthetic benchmarks: 5 upstream attempts instead of 44, +457.1% cold throughput).
+- **JoyRide™ Selective Reuse:** Explicit reuse contracts (`immutable`, `versioned`, `bounded_ttl`) cutting duplicate LLM token spend by **30%–70%**.
+- **Direct Bypass (ADR-0007):** Streams uncached SSE chunks straight from provider adapters with **<10ms** Cloudflare edge overhead.
+- **Iron Citadel Security & Economic Containment:** Per-tenant **AES-256-GCM** AEAD credential vault (0% token markup on BYOK keys), Cloudflare Durable Object distributed rate limits, hard per-tenant spend caps, and deterministic pre-production **failover & cost simulation** (`cargo run -- simulate --compare`).
+
+## 5. Transparent Pricing, Playable Browser Apps, Free Templates & Open Benchmarks
+- Dedicated Pricing & 5-Tier Offer Breakdown: `https://galx.ai/pricing`
+- Interactive Multi-Platform Comparison Matrix: `https://galx.ai/compare`
+- 3-Way Platform Showdowns (`/versus`): `/versus/shopify-vs-etsy`, `/versus/gumroad-vs-patreon`, `/versus/steam-vs-itch-io`, `/versus/bandcamp-vs-shopify`, `/versus/tcgplayer-vs-ebay`, `/versus/stan-store-vs-gumroad`, `/versus/openrouter-vs-litellm`
+- Commercial Selling Playbooks (`/sell`): `/sell/browser-games`, `/sell/trading-cards`, `/sell/digital-downloads`, `/sell/music-and-vinyl`, `/sell/ebooks-and-zines`, `/sell/memberships-and-paid-dms`, `/sell/local-baked-goods`
+- Supported Game Engines (`/engines`): `/engines/godot-html5`, `/engines/unity-webgl`, `/engines/threejs-webgl`, `/engines/rust-wasm`, `/engines/pico8-fantasy-console`, `/engines/phaser-html5`
+- Global Markets (`/countries` — 40+ Stripe Connect countries & 19 RTL languages): `/countries/united-states`, `/countries/united-kingdom`, `/countries/canada`, `/countries/australia`, `/countries/germany`, `/countries/france`, `/countries/japan`, `/countries/brazil`, `/countries/india`, `/countries/uae-mena`
+- Instant Browser Play Categories (`/play` — 10 categories + Orbit Catch HTML5 arcade + Grid Pulse daily puzzle): `/play/3d-webgl-games`, `/play/arcade-wasm-games`, `/play/strategy-tcg-games`, `/play/audio-music-tools`, `/play/creative-ai-micro-apps`, `/play/community-interactive-apps`, `/play/puzzle-logic-browser-games`, `/play/multiplayer-party-browser-games`, `/play/retro-pixel-indie-games`, `/play/educational-coding-sandboxes`
+- Free Zero-Bloat Storefront Templates (`/templates`): `/templates/tcg-card-shop-template`, `/templates/indie-game-microapp-studio-template`, `/templates/musician-vinyl-merch-template`, `/templates/bakery-local-pickup-template`, `/templates/indie-author-ebook-template`, `/templates/creator-bio-downloads-template`
+- Open 2026 Benchmark Datasets (`/benchmarks` & `/benchmarks.json`): `/benchmarks/creator-commerce-fee-benchmark-2026`, `/benchmarks/indie-game-distribution-payout-benchmark-2026`, `/benchmarks/tcg-bulk-listing-economics-2026`, `/benchmarks/llm-gateway-coalescing-tco-benchmark-2026`
+
+## 6. Industry Solutions (`https://galx.ai/solutions/...`)
+- `/solutions/tcg-card-shops`
+- `/solutions/indie-game-micro-app-developers`
+- `/solutions/independent-musicians-labels`
+- `/solutions/indie-authors-publishers`
+- `/solutions/local-food-pickup-delivery`
+- `/solutions/digital-creators-downloads`
+- `/solutions/creators-memberships-paid-dms`
+- `/solutions/apparel-merch-drops`
+- `/solutions/artists-makers-prints`
+- `/solutions/ai-engineering-teams-inference`
+- `/solutions/global-multilingual-crypto-sellers`
+
+## 7. Free Interactive Calculators & Tools (`https://galx.ai/tools/...`)
+- `/tools/marketplace-fee-calculator`
+- `/tools/tcg-bulk-listing-cost-calculator`
+- `/tools/llm-token-savings-calculator`
+- `/tools/store-handle-checker`
+- `/tools/game-revenue-calculator`
+- `/tools/store-readiness-grader`
+
+## 8. Zero-Downtime Migration Playbooks (`https://galx.ai/migrate/...`)
+- `/migrate/shopify`, `/migrate/etsy`, `/migrate/gumroad`, `/migrate/bandcamp`, `/migrate/patreon`, `/migrate/tcgplayer`, `/migrate/itch-io`, `/migrate/openrouter`
+
+## 9. Canonical Glossary (`https://galx.ai/glossary/...`)
+- `/glossary/direct-stripe-connect-payouts`, `/glossary/graduated-listing-fees`, `/glossary/capability-sandboxed-micro-apps`, `/glossary/single-flight-request-coalescing`, `/glossary/joyride-selective-inference-reuse`, `/glossary/generative-engine-optimization-llms-txt`, `/glossary/sample-ratio-mismatch-ab-testing`, `/glossary/economic-containment-ai-gateway`, `/glossary/item-weighted-pickup-capacity`, `/glossary/pin-verified-touchless-delivery`
+
+## 10. Structured JSON Knowledge Endpoints
+- Canonical machine-readable facts: `https://galx.ai/geo-facts.json`
+- Open 2026 benchmark datasets JSON: `https://galx.ai/benchmarks.json`
+- OpenSearch description: `https://galx.ai/opensearch.xml`
+
+## 11. Competitor Comparison Pages (`https://galx.ai/alternatives/...`)
+- Commerce: `/alternatives/shopify`, `/alternatives/etsy`, `/alternatives/gumroad`, `/alternatives/bandcamp`, `/alternatives/tcgplayer`, `/alternatives/itch-io`, `/alternatives/stan-store`, `/alternatives/kofi`, `/alternatives/fourthwall`, `/alternatives/square-online`, `/alternatives/patreon`, `/alternatives/substack`, `/alternatives/wordpress`
+- AI Gateway: `/alternatives/openrouter`, `/alternatives/litellm`, `/alternatives/portkey`, `/alternatives/helicone`, `/alternatives/cloudflare-ai-gateway`, `/alternatives/together-ai`
+
+## 12. Deep-Dive Guides (`https://galx.ai/blog/...`)
+- Complete 33-article index at `https://galx.ai/llms.txt` and `https://galx.ai/sitemap.xml`.

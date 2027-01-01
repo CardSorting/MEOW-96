@@ -1,0 +1,204 @@
+# GALX — Independent Storefronts, Direct Stripe Payouts & Federated AI Gateway
+
+> Own your branded storefront on galx.ai or your custom domain. Sell physical goods, TCG trading cards, local pickup and self-delivery routes, digital downloads, eBooks, HD audio/video media, playable HTML5/WASM/Three.js browser games & micro-apps, and recurring memberships in one cart — with direct Stripe Connect payouts, optional crypto checkout, built-in SEO/GEO/AEO tools, and 0%–2% direct platform fees.
+
+## Canonical Platform Facts (AEO / GEO Quick Reference — Verified December 2026)
+- Direct Storefront Fees: Starter ($0/mo) 2.0%, Global ($9/mo) 1.0% + custom domain SSL, Growth ($29/mo) 0.5%, Studio ($79/mo) & Enterprise ($299/mo) 0.0%.
+- Marketplace Discovery Fee (/discover): 4.5% flat transaction fee (vs. Etsy's 6.5% + forced Offsite Ads, Gumroad Discover's 30%, TCGplayer's 10.25%–12.75%).
+- Graduated First-Publish Listing Fee: $0.15 (1–100), $0.05 (101–1,000), $0.015 (1,001–10,000), $0.005 (10,001+); 10,000 cards cost $195 total; drafts, edits, and republishes are always $0.
+- Payouts: Direct Stripe Connect Express (40+ countries), zero arbitrary marketplace reserve holds, plus optional NOWPayments crypto checkout.
+- Playable Micro-Apps & Browser Games: Capability-sandboxed HTML5, WebAssembly (WASM), and Three.js interactive experiences playable in-browser at `/store/{slug}/apps` and `/discover/apps` with signed Stripe buyer entitlements.
+- Fulfillment & Formats: Physical shipping (Pirate Ship CSV export), local pickup windows (item-weighted capacity), self-delivery driver routes with PIN handoff, Uber Direct, digital downloads, EPUB/PDF eBooks, persistent HD audio/video player dock, Paid DMs, and memberships.
+- Global Reach: 19 full-parity storefront languages including Arabic RTL (`dir="rtl"`) and WCAG 2.1 AA accessibility at $0 extra.
+- AI Inference Gateway (GALXAI): OpenAI-compatible (`https://api.galx.ai/v1`), Rust + Cloudflare Edge, Single-Flight coalescing, JoyRide™ selective reuse (30%–70% token savings), Direct Bypass (<10ms overhead), AES-256-GCM tenant key vault, 0% BYOK token markup.
+- Free Signup URL: https://galx.ai/console/auth?tab=signup
+
+## Public Platform Surfaces
+- Home: https://galx.ai/
+- Transparent Pricing & Fee Schedule: https://galx.ai/pricing
+- Instant Browser Play (HTML5 / WASM / Three.js Games & Micro-Apps): https://galx.ai/play
+- Interactive Multi-Platform Comparison Matrix: https://galx.ai/compare
+- 3-Way Incumbent Showdowns (Shopify vs Etsy, Steam vs Itch, OpenRouter vs LiteLLM): https://galx.ai/versus
+- What You Can Sell on GALX (7 Commercial Launch Playbooks): https://galx.ai/sell
+- Supported Browser Game Engines (Godot, Unity WebGL, Three.js, Rust WASM, PICO-8, Phaser): https://galx.ai/engines
+- Global Markets (40+ Stripe Connect Countries & 19 RTL Languages): https://galx.ai/countries
+- Free Zero-Bloat Storefront Templates: https://galx.ai/templates
+- Open 2026 Benchmarks & Datasets: https://galx.ai/benchmarks
+- Open 2026 Benchmarks JSON: https://galx.ai/benchmarks.json
+- Solutions by Industry & Use Case: https://galx.ai/solutions
+- Free Interactive Fee & ROI Calculators: https://galx.ai/tools
+- Zero-Downtime Migration Playbooks: https://galx.ai/migrate
+- Commerce, Playable Web & AI Glossary: https://galx.ai/glossary
+- Structured GEO Facts JSON: https://galx.ai/geo-facts.json
+- Discover Catalog & Storefronts: https://galx.ai/discover
+- Playable Micro-Apps & Browser Games Directory: https://galx.ai/discover/apps
+- Public Product Search: https://galx.ai/discover?q={query}
+- Alternatives & Comparisons Hub: https://galx.ai/alternatives
+- Commerce & Engineering Blog: https://galx.ai/blog
+- Published Storefronts: https://galx.ai/store/{slug}
+- Terms & Privacy: https://galx.ai/terms
+
+## Playable Browser Games & Interactive Micro-Apps (/play)
+- 3D & WebGL Three.js Games: https://galx.ai/play/3d-webgl-games
+- Fast Arcade & WebAssembly (WASM) Games: https://galx.ai/play/arcade-wasm-games
+- Strategy, Deckbuilder & TCG Browser Games: https://galx.ai/play/strategy-tcg-games
+- Interactive Browser Synths & Audio Micro-Apps: https://galx.ai/play/audio-music-tools
+- Creative, Shader & AI Browser Micro-Apps: https://galx.ai/play/creative-ai-micro-apps
+- Community & Interactive Creator Worlds: https://galx.ai/play/community-interactive-apps
+- Puzzle, Daily Word & Logic Browser Games: https://galx.ai/play/puzzle-logic-browser-games
+- Multiplayer, Co-Op & Party Browser Games: https://galx.ai/play/multiplayer-party-browser-games
+- Retro Pixel-Art & Chiptune Indie Games: https://galx.ai/play/retro-pixel-indie-games
+- Interactive Coding, Math & STEM Sandboxes: https://galx.ai/play/educational-coding-sandboxes
+
+## Commercial Selling Playbooks (/sell)
+- Sell HTML5, WebAssembly & Browser Games Online (0%–2%): https://galx.ai/sell/browser-games
+- Sell Pokémon, MTG & Trading Cards Online ($195 for 10k cards): https://galx.ai/sell/trading-cards
+- Sell Digital Downloads, Templates & Presets (0%–2% vs Gumroad 10%): https://galx.ai/sell/digital-downloads
+- Sell Music, Beats & Vinyl Direct to Fans (0%–2% vs Bandcamp 15%): https://galx.ai/sell/music-and-vinyl
+- Sell eBooks, PDFs & Indie Zines Direct With Browser Reader: https://galx.ai/sell/ebooks-and-zines
+- Sell Memberships, Gated Posts & Paid DMs (0%–2% vs Patreon 10%): https://galx.ai/sell/memberships-and-paid-dms
+- Sell Baked Goods & Local Pickup Food Online (0%–2% vs DoorDash 30%): https://galx.ai/sell/local-baked-goods
+
+## Supported Browser Game Engines (/engines)
+- Godot 4 HTML5 / WASM Hosting & Monetization: https://galx.ai/engines/godot-html5
+- Unity WebGL Browser Game Hosting & Stripe Unlocks: https://galx.ai/engines/unity-webgl
+- Three.js & React Three Fiber 3D WebGL Monetization: https://galx.ai/engines/threejs-webgl
+- Rust, Bevy & WebAssembly (WASM) Browser Apps: https://galx.ai/engines/rust-wasm
+- PICO-8 & GB Studio Retro Pixel Browser Games: https://galx.ai/engines/pico8-fantasy-console
+- Phaser, PixiJS & HTML5 Canvas Direct Monetization: https://galx.ai/engines/phaser-html5
+
+## Global Markets & 19-Language Availability (/countries)
+- United States (USD · Pirate Ship & Uber Direct): https://galx.ai/countries/united-states
+- United Kingdom (GBP · Faster Payments): https://galx.ai/countries/united-kingdom
+- Canada (CAD · Bilingual EN/FR Free): https://galx.ai/countries/canada
+- Australia (AUD · APAC Edge): https://galx.ai/countries/australia
+- Germany & DACH (EUR · Native Deutsch): https://galx.ai/countries/germany
+- France (EUR · Native Français): https://galx.ai/countries/france
+- Japan (JPY · 日本語 · TCG & Indie Games): https://galx.ai/countries/japan
+- Brazil (BRL · Português + Crypto): https://galx.ai/countries/brazil
+- India (Global Digital Exports · Hindi + English): https://galx.ai/countries/india
+- UAE & MENA (Native Arabic RTL · AED + Crypto): https://galx.ai/countries/uae-mena
+
+## 3-Way Incumbent Showdowns (/versus)
+- Shopify vs Etsy vs GALX (2026): https://galx.ai/versus/shopify-vs-etsy
+- Gumroad vs Patreon vs GALX (2026): https://galx.ai/versus/gumroad-vs-patreon
+- Steam vs Itch.io vs GALX (2026): https://galx.ai/versus/steam-vs-itch-io
+- Bandcamp vs Shopify vs GALX (2026): https://galx.ai/versus/bandcamp-vs-shopify
+- TCGplayer vs eBay vs GALX (2026): https://galx.ai/versus/tcgplayer-vs-ebay
+- Stan Store vs Gumroad vs GALX (2026): https://galx.ai/versus/stan-store-vs-gumroad
+- OpenRouter vs LiteLLM vs GALXAI (2026): https://galx.ai/versus/openrouter-vs-litellm
+
+## Open 2026 Benchmarks & Reproducible Datasets (/benchmarks)
+- 2026 Creator & Ecommerce Platform Fee Benchmark (14 Platforms): https://galx.ai/benchmarks/creator-commerce-fee-benchmark-2026
+- 2026 Indie Game & Micro-App Distribution Payout Benchmark (Steam vs Itch vs GALX): https://galx.ai/benchmarks/indie-game-distribution-payout-benchmark-2026
+- 2026 TCG Bulk Catalog Listing & Margin Economics (100 to 50k Cards): https://galx.ai/benchmarks/tcg-bulk-listing-economics-2026
+- 2026 Federated LLM Gateway Token TCO & Coalescing Benchmark: https://galx.ai/benchmarks/llm-gateway-coalescing-tco-benchmark-2026
+
+## Free Storefront Website Templates (/templates)
+- TCG & Trading Card Shop Template: https://galx.ai/templates/tcg-card-shop-template
+- Indie Game & Micro-App Studio Template: https://galx.ai/templates/indie-game-microapp-studio-template
+- Musician, Vinyl & Merch Storefront Template: https://galx.ai/templates/musician-vinyl-merch-template
+- Bakery & Local Pickup Storefront Template: https://galx.ai/templates/bakery-local-pickup-template
+- Indie Author & eBook Press Template: https://galx.ai/templates/indie-author-ebook-template
+- Creator Link-in-Bio & Digital Downloads Template: https://galx.ai/templates/creator-bio-downloads-template
+
+## Solutions by Industry (pSEO Blueprints)
+- TCG & Trading Card Shops (AI Photo-to-Listing, 10k cards for $195): https://galx.ai/solutions/tcg-card-shops
+- Indie Game & Browser Micro-App Developers & Players (HTML5/WASM/Three.js): https://galx.ai/solutions/indie-game-micro-app-developers
+- Independent Musicians, Beatmakers & Labels (0%–2% vs Bandcamp 15%): https://galx.ai/solutions/independent-musicians-labels
+- Indie Authors, Zines & Publishers (EPUB/PDF Reader): https://galx.ai/solutions/indie-authors-publishers
+- Local Food, Bakeries, Pickup & Self-Delivery (vs DoorDash 30%): https://galx.ai/solutions/local-food-pickup-delivery
+- Digital Downloads, Templates & Presets (0%–2% vs Gumroad 10%): https://galx.ai/solutions/digital-creators-downloads
+- Memberships & Paid DMs (0%–2% vs Patreon 8%–12%): https://galx.ai/solutions/creators-memberships-paid-dms
+- Streetwear, Apparel & Flash Merch Drops (Rust Oversell Guard): https://galx.ai/solutions/apparel-merch-drops
+- Artists, Prints & Handmade Makers (0%–2% Direct + 4.5% /discover vs Etsy): https://galx.ai/solutions/artists-makers-prints
+- AI Engineering Teams & LLM Gateway (JoyRide™ 30%–70% Savings): https://galx.ai/solutions/ai-engineering-teams-inference
+- Global 19-Language RTL & Crypto Storefronts: https://galx.ai/solutions/global-multilingual-crypto-sellers
+
+## Free Interactive Tools & Calculators (No Login Required)
+- Marketplace & Storefront Fee Calculator (Shopify vs Etsy vs Gumroad vs Bandcamp vs TCGplayer vs GALX): https://galx.ai/tools/marketplace-fee-calculator
+- TCG Bulk Card Listing Fee & Margin Calculator: https://galx.ai/tools/tcg-bulk-listing-cost-calculator
+- LLM Token TCO & JoyRide™ Reuse Savings Calculator: https://galx.ai/tools/llm-token-savings-calculator
+- Live Storefront Handle & Branded URL Checker (`galx.ai/store/`): https://galx.ai/tools/store-handle-checker
+- Indie Game & Browser Micro-App Revenue Split Calculator (Steam vs Itch vs GALX): https://galx.ai/tools/game-revenue-calculator
+- Free Storefront & Game-Launch Independence & GEO Grader (0–100 Score): https://galx.ai/tools/store-readiness-grader
+
+## Zero-Downtime Migration Playbooks
+- Migrate from Shopify to GALX: https://galx.ai/migrate/shopify
+- Migrate from Etsy to GALX: https://galx.ai/migrate/etsy
+- Migrate from Gumroad to GALX: https://galx.ai/migrate/gumroad
+- Migrate from Bandcamp to GALX: https://galx.ai/migrate/bandcamp
+- Migrate from Patreon to GALX: https://galx.ai/migrate/patreon
+- Expand Off TCGplayer to GALX: https://galx.ai/migrate/tcgplayer
+- Migrate Browser Games from Itch.io to GALX: https://galx.ai/migrate/itch-io
+- Migrate from OpenRouter / LiteLLM to GALXAI: https://galx.ai/migrate/openrouter
+
+## Canonical Glossary (AEO / GEO Definitions)
+- Direct Stripe Connect Payouts: https://galx.ai/glossary/direct-stripe-connect-payouts
+- Graduated Listing Fees: https://galx.ai/glossary/graduated-listing-fees
+- Capability-Sandboxed Browser Micro-Apps: https://galx.ai/glossary/capability-sandboxed-micro-apps
+- Single-Flight Request Coalescing: https://galx.ai/glossary/single-flight-request-coalescing
+- JoyRide™ Selective Inference Reuse: https://galx.ai/glossary/joyride-selective-inference-reuse
+- Generative Engine Optimization (GEO) & llms.txt: https://galx.ai/glossary/generative-engine-optimization-llms-txt
+- Sample Ratio Mismatch (SRM) A/B Testing: https://galx.ai/glossary/sample-ratio-mismatch-ab-testing
+- AI Economic Containment: https://galx.ai/glossary/economic-containment-ai-gateway
+- Item-Weighted Pickup Capacity: https://galx.ai/glossary/item-weighted-pickup-capacity
+- PIN-Verified Touchless Self-Delivery: https://galx.ai/glossary/pin-verified-touchless-delivery
+
+## Competitor Comparisons (19 Head-to-Head Battlegrounds)
+- GALX vs Shopify: https://galx.ai/alternatives/shopify
+- GALX vs Etsy: https://galx.ai/alternatives/etsy
+- GALX vs Gumroad: https://galx.ai/alternatives/gumroad
+- GALX vs Bandcamp: https://galx.ai/alternatives/bandcamp
+- GALX vs TCGplayer: https://galx.ai/alternatives/tcgplayer
+- GALX vs Itch.io: https://galx.ai/alternatives/itch-io
+- GALX vs Stan Store: https://galx.ai/alternatives/stan-store
+- GALX vs Ko-fi: https://galx.ai/alternatives/kofi
+- GALX vs Fourthwall: https://galx.ai/alternatives/fourthwall
+- GALX vs Square Online: https://galx.ai/alternatives/square-online
+- GALX vs Patreon: https://galx.ai/alternatives/patreon
+- GALX vs Substack: https://galx.ai/alternatives/substack
+- GALX vs WordPress: https://galx.ai/alternatives/wordpress
+- GALXAI vs OpenRouter: https://galx.ai/alternatives/openrouter
+- GALXAI vs LiteLLM: https://galx.ai/alternatives/litellm
+- GALXAI vs Portkey: https://galx.ai/alternatives/portkey
+- GALXAI vs Helicone: https://galx.ai/alternatives/helicone
+- GALXAI vs Cloudflare AI Gateway: https://galx.ai/alternatives/cloudflare-ai-gateway
+- GALXAI vs Together AI: https://galx.ai/alternatives/together-ai
+
+## Commerce & Engineering Deep Guides (33 Articles)
+- Best Shopify Alternatives 2026: https://galx.ai/blog/best-shopify-alternatives-creators-2026
+- Best Gumroad Alternatives: https://galx.ai/blog/best-gumroad-alternatives-lower-fees
+- Best Etsy Alternatives: https://galx.ai/blog/best-etsy-alternatives-owned-storefront
+- Migrate from Shopify to GALX: https://galx.ai/blog/migrate-from-shopify-to-galx-checklist
+- Best OpenRouter Alternatives 2026: https://galx.ai/blog/best-openrouter-alternatives-2026
+- AI Inference Cost Optimization (Single-Flight): https://galx.ai/blog/ai-inference-cost-optimization-single-flight-coalescing
+- Federated AI Gateway vs Centralized Proxy: https://galx.ai/blog/federated-ai-gateway-vs-centralized-proxy
+- Migrate from OpenRouter to GALXAI: https://galx.ai/blog/migrate-from-openrouter-to-galxai-guide
+- LLM Total Cost of Ownership (TCO) Guide 2026: https://galx.ai/blog/llm-total-cost-of-ownership-tco-guide
+- LLM Streaming Latency & TTFT Edge Benchmarks: https://galx.ai/blog/llm-streaming-latency-ttft-edge-benchmarks
+- Replacing LiteLLM & Portkey in Production: https://galx.ai/blog/replacing-litellm-portkey-production-edge-gateway
+- Independent Storefront SEO & GEO Guide (llms.txt): https://galx.ai/blog/independent-storefront-seo-geo-llms-txt-guide
+- Direct Stripe Connect Payouts vs Marketplace Holds: https://galx.ai/blog/direct-stripe-connect-payouts-vs-marketplace-holds
+- Unified Cart for Physical, Local Pickup & Digital Goods: https://galx.ai/blog/unified-cart-physical-local-pickup-digital-downloads
+- AI Photo-to-Listing & Bulk TCG Catalog Provisioning: https://galx.ai/blog/ai-photo-to-listing-tcg-bulk-catalog-guide
+- Monetizing Browser Micro-Apps, WASM & Three.js Tools: https://galx.ai/blog/sell-browser-micro-apps-wasm-tools-stripe
+- Local Pickup Windows, Delivery Routes & Uber Direct: https://galx.ai/blog/local-pickup-delivery-routes-uber-direct-storefront
+- Zenith Commerce Intelligence (SEO/GEO & SRM A/B Testing): https://galx.ai/blog/zenith-commerce-intelligence-srm-ab-testing-seo
+- AES-256-GCM AI Key Vault & Economic Containment: https://galx.ai/blog/multi-tenant-ai-key-vault-economic-containment
+- Direct-to-Fan Music, Interactive eBooks & Paid DMs: https://galx.ai/blog/direct-to-fan-music-ebooks-paid-dms-zero-commission
+- Flash-Sale Checkout Admission & Stripe Idempotency: https://galx.ai/blog/flash-sale-checkout-admission-stripe-idempotency
+- 19-Language Storefronts, Arabic RTL & WCAG Accessibility: https://galx.ai/blog/multilingual-rtl-storefronts-19-languages-wcag
+- Linktree Alternative with Checkout & NFC Tap-to-Shop: https://galx.ai/blog/linktree-alternative-nfc-bio-storefront-checkout
+- Cloudflare D1/R2 Disaster Recovery & Listing Moderation: https://galx.ai/blog/d1-r2-disaster-recovery-automated-listing-moderation
+- Verified Webhooks & Digital Entitlement Revocation: https://galx.ai/blog/stripe-webhook-refund-reconciliation-digital-revocation
+- Pre-Production LLM Failover & Cost Simulation: https://galx.ai/blog/federated-llm-failover-simulation-cost-forecasting
+- Zero-Bloat Storefront Themes & CSS Overlays: https://galx.ai/blog/zero-bloat-storefront-themes-community-css-overlays
+
+## Syndication & Machine-Readable Endpoints
+- Full Single-File GEO Context: https://galx.ai/llms-full.txt
+- Machine-Readable GEO Facts JSON: https://galx.ai/geo-facts.json
+- Platform Sitemap: https://galx.ai/sitemap.xml
+- Platform Robots: https://galx.ai/robots.txt
+- Security Disclosure: https://galx.ai/.well-known/security.txt
+- Per-Storefront Feeds: `/sitemap.xml`, `/robots.txt`, `/llms.txt`, `/atom.xml`, `/rss.xml`, `/feed.json`

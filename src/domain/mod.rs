@@ -1,0 +1,40 @@
+// [LAYER: DOMAIN]
+//! Pure Domain-Driven Design Commerce Kernel (0% I/O).
+
+pub mod breakwater;
+pub mod cart;
+pub mod catalog;
+pub mod checkout;
+pub mod error;
+pub mod extensions;
+pub mod fulfillment;
+pub mod interfaces;
+pub mod inventory;
+pub mod ledger;
+pub mod money;
+pub mod order;
+pub mod payment;
+pub mod promotion;
+pub mod resource_profile;
+pub mod security;
+pub mod tenant;
+pub mod workload;
+
+pub use breakwater::*;
+pub use cart::*;
+pub use catalog::*;
+pub use checkout::*;
+pub use error::CommerceError;
+pub use extensions::*;
+pub use fulfillment::*;
+pub use interfaces::*;
+pub use inventory::*;
+pub use ledger::*;
+pub use money::*;
+pub use order::*;
+pub use payment::*;
+pub use promotion::*;
+pub use resource_profile::*;
+pub use security::*;
+pub use tenant::*;
+pub use workload::*;

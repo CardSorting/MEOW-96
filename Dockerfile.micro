@@ -1,0 +1,27 @@
+# [LAYER: INFRASTRUCTURE]
+# REAP Constrained-Edge & Micro-Edge Container Image (opt-level="z", fat LTO, panic="abort", stripped).
+# Build constrained (SQLite WAL + Stripe/Outbox HTTP, no meow-joy):
+#   docker build -f Dockerfile.micro -t meow96:constrained .
+# Build micro-edge (pure in-memory + snapshot kernel, zero SQLite/reqwest/meow-joy):
+#   docker build -f Dockerfile.micro --build-arg CARGO_FEATURES=micro-edge --build-arg RESOURCE_PROFILE=micro-edge -t meow96:micro .
+FROM rust:1.88-slim-bookworm AS builder
+ARG CARGO_FEATURES=constrained
+WORKDIR /app
+COPY Cargo.toml Cargo.lock* ./
+COPY crates ./crates
+COPY src ./src
+RUN cargo build --profile release-edge --no-default-features --features "${CARGO_FEATURES}"
+
+FROM debian:bookworm-slim
+ARG RESOURCE_PROFILE=constrained
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
+RUN useradd -m -u 10001 meow96
+USER meow96
+WORKDIR /app
+COPY --from=builder /app/target/release-edge/meow96 /usr/local/bin/meow96
+ENV MEOW96_BIND=0.0.0.0:8080
+ENV MEOW96_DEPLOYMENT_MODE=single_tenant
+ENV MEOW96_RESOURCE_PROFILE=${RESOURCE_PROFILE}
+EXPOSE 8080
+HEALTHCHECK --interval=30s --timeout=3s --retries=3 CMD ["meow96", "--headless-probe"]
+ENTRYPOINT ["meow96", "serve"]

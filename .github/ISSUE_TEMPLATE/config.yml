@@ -1,0 +1,12 @@
+# [LAYER: UI]
+blank_issues_enabled: false
+contact_links:
+  - name: Security & Financial-Exposure Disclosure
+    url: https://github.com/CardSorting/MEOW96/security/advisories/new
+    about: Privately report security or financial-exposure vulnerabilities per SECURITY.md
+  - name: Documentation Portal & Troubleshooting
+    url: https://github.com/CardSorting/MEOW96/blob/main/docs/README.md
+    about: Browse Architecture, ADRs, Playbooks, Postmortems & Symptom Diagnosis Matrix
+  - name: Support & Self-Service Diagnostics
+    url: https://github.com/CardSorting/MEOW96/blob/main/SUPPORT.md
+    about: Run `--headless-probe`, `npm run meow:doctor`, and `npm run verify` before filing

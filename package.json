@@ -1,0 +1,56 @@
+{
+  "name": "meow96",
+  "version": "1.0.0",
+  "description": "MEOW96 — Sovereign Multi-Tenant Commerce Kernel in Rust under strict 5-Zone Joyzoning & native MEOW-JOY governance.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "bin": {
+    "joy-check": "./bin/joy-check.mjs",
+    "docs-check": "./bin/docs-check.mjs",
+    "joy-trinity": "./bin/joy-trinity.mjs",
+    "meow-joy": "./bin/meow-joy.mjs"
+  },
+  "scripts": {
+    "audit": "node bin/joy-check.mjs . --theme strict",
+    "joy-check": "node bin/joy-check.mjs . --theme strict",
+    "docs:check": "node bin/docs-check.mjs .",
+    "trinity:selftest": "node bin/joy-trinity.mjs selftest",
+    "meow:doctor": "node bin/meow-joy.mjs doctor .",
+    "meow:check": "node bin/meow-joy.mjs check . --rot --theme zenith",
+    "meow:docs": "node bin/meow-joy.mjs docs-check .",
+    "trust:scan": "node bin/meow-joy.mjs trust scan . --mode full-audit --fail-on high",
+    "trust:diff": "node bin/meow-joy.mjs trust diff . --fail-on-new",
+    "trust:review": "node bin/meow-joy.mjs trust zenith-review .",
+    "arch:baseline": "node bin/meow-joy.mjs arch baseline . --save",
+    "arch:verify": "node bin/meow-joy.mjs arch verify .",
+    "sweep:scan": "node bin/meow-joy.mjs sweep scan .",
+    "visual:plan": "node bin/meow-joy.mjs visual plan .",
+    "roll:status": "node bin/auto-roll.mjs",
+    "roll:strict": "node bin/auto-roll.mjs --strict --verify",
+    "fmt:check": "cargo fmt --all -- --check",
+    "lint:clippy": "cargo clippy --all-targets --no-deps -- -D warnings",
+    "test": "cargo test",
+    "verify:worker": "node --test cloudflare/tests/commerce_edge.test.mjs",
+    "verify:frontend": "cd frontend && npm test && npm run build",
+    "verify:public": "node bin/verify-public-surface.mjs",
+    "publish:public:dry": "node bin/publish-public.mjs --mode squash-release --dry-run",
+    "publish:scrub:dry": "node bin/publish-public.mjs --mode scrub-history --dry-run",
+    "soak": "node bin/soak-bench.mjs",
+    "verify": "node bin/verify.mjs"
+  },
+  "keywords": [
+    "meow96",
+    "meow-joy",
+    "commerce-kernel",
+    "multi-tenant",
+    "shopping-cart",
+    "checkout",
+    "joyzoning",
+    "rust",
+    "cloudflare-workers"
+  ],
+  "author": "HEAV3NS",
+  "license": "Apache-2.0"
+}

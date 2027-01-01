@@ -1,0 +1,69 @@
+{
+  "$schema": "https://heav3ns-joy.local/schemas/spider.spec.json",
+  "project": "meow96",
+  "architecture": "Joy-Zoning v10 + Partitioned DDD Commerce Kernel",
+  "description": "MEOW96 — Hyper-Distilled, Zenith-Hardened Multi-Tenant Commerce Kernel (zero AI/inference bloat).",
+  "layers": {
+    "domain": [
+      "src/domain",
+      "spec"
+    ],
+    "core": [
+      "src/core",
+      "src/lib.rs",
+      "workflows"
+    ],
+    "infrastructure": [
+      "src/infrastructure",
+      "Cargo.toml",
+      "cloudflare",
+      "Dockerfile",
+      ".github/workflows"
+    ],
+    "plumbing": [
+      "src/plumbing"
+    ],
+    "ui": [
+      "src/ui",
+      "src/main.rs",
+      "bin",
+      "tests",
+      "frontend",
+      "docs",
+      "AGENTS.md",
+      "README.md",
+      "CHANGELOG.md",
+      "DESIGN.md",
+      "PRODUCT.md"
+    ]
+  },
+  "exclude": [
+    "target",
+    ".git",
+    "node_modules",
+    "vendor",
+    "crates",
+    ".agents",
+    "Cargo.lock",
+    ".joy-state",
+    ".wrangler",
+    "frontend/dist"
+  ],
+  "compositionRoots": [
+    "src/main.rs",
+    "src/lib.rs",
+    "cloudflare/src/worker.ts",
+    "frontend/src/main.tsx",
+    "frontend/vite.config.ts",
+    "frontend/functions/_middleware.ts",
+    "frontend/functions/healthz.ts",
+    "frontend/functions/readyz.ts",
+    "frontend/functions/v1/[[path]].ts",
+    "bin/joy-check.mjs",
+    "bin/docs-check.mjs",
+    "bin/joy-trinity.mjs",
+    "bin/meow-joy.mjs",
+    "bin/auto-roll.mjs",
+    "bin/verify.mjs"
+  ]
+}

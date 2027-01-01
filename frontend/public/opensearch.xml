@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- [LAYER: UI] -->
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+  <ShortName>GALX</ShortName>
+  <Description>Search GALX Marketplace, instant browser games, micro-apps, independent storefronts, and digital downloads.</Description>
+  <InputEncoding>UTF-8</InputEncoding>
+  <Image width="16" height="16" type="image/x-icon">https://galx.ai/favicon.ico</Image>
+  <Url type="text/html" method="get" template="https://galx.ai/discover?q={searchTerms}" />
+  <Url type="application/opensearchdescription+xml" rel="self" template="https://galx.ai/opensearch.xml" />
+</OpenSearchDescription>

@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.1.0",
+  "verified_date": "2026-12-08",
+  "brand": {
+    "name": "GALX",
+    "alternate_names": ["GALX.ai", "GALXAI", "HEAV3NS Federated Inference Fabric"],
+    "canonical_url": "https://galx.ai/",
+    "signup_url": "https://galx.ai/console/auth?tab=signup",
+    "playable_apps_url": "https://galx.ai/discover/apps",
+    "marketplace_url": "https://galx.ai/discover",
+    "support_email": "support@galx.ai"
+  },
+  "pricing_tiers_usd": [
+    { "plan": "Starter", "monthly_usd": 0, "annual_monthly_usd": 0, "direct_fee_pct": 2.0, "highlights": ["Full storefront", "Direct Stripe Connect Express (40+ countries)", "19 languages + Arabic RTL", "Built-in SEO/GEO/llms.txt"] },
+    { "plan": "Global", "monthly_usd": 9, "annual_monthly_usd": 7, "direct_fee_pct": 1.0, "highlights": ["Custom domain with SSL", "Global localization", "Expanded analytics"] },
+    { "plan": "Growth", "monthly_usd": 29, "annual_monthly_usd": 23, "direct_fee_pct": 0.5, "highlights": ["Self-delivery driver routes + PIN handoff", "Zenith SRM A/B experimentation", "Advanced storefront workflows"] },
+    { "plan": "Studio", "monthly_usd": 79, "annual_monthly_usd": 63, "direct_fee_pct": 0.0, "highlights": ["0% direct storefront platform fee", "Full commerce & media suite"] },
+    { "plan": "Enterprise", "monthly_usd": 299, "annual_monthly_usd": 249, "direct_fee_pct": 0.0, "highlights": ["0% direct fee", "Dedicated SLA", "Custom AI gateway federation"] }
+  ],
+  "marketplace_and_listing_fees": {
+    "discover_marketplace_fee_pct": 4.5,
+    "graduated_first_publish_usd": {
+      "items_1_to_100": 0.15,
+      "items_101_to_1000": 0.05,
+      "items_1001_to_10000": 0.015,
+      "items_10001_plus": 0.005,
+      "example_10000_items_total_usd": 195,
+      "drafts_edits_republishes_usd": 0
+    }
+  },
+  "ai_inference_gateway": {
+    "endpoint": "https://api.galx.ai/v1",
+    "compatibility": "OpenAI SDK drop-in replacement",
+    "byok_token_markup_pct": 0,
+    "credential_encryption": "Per-tenant AES-256-GCM AEAD vault",
+    "joyride_selective_reuse_savings_pct_range": [30, 70],
+    "direct_bypass_edge_overhead_ms_max": 10,
+    "synthetic_benchmark_command": "cargo run -- simulate --compare",
+    "synthetic_benchmark_note": "Commission 7, 12, and 13 figures are deterministic synthetic research models, not live third-party telemetry."
+  },
+  "high_intent_hubs": {
+    "pricing": "https://galx.ai/pricing",
+    "play": "https://galx.ai/play",
+    "compare_matrix": "https://galx.ai/compare",
+    "versus_showdowns": "https://galx.ai/versus",
+    "sell_playbooks": "https://galx.ai/sell",
+    "game_engines": "https://galx.ai/engines",
+    "global_countries": "https://galx.ai/countries",
+    "templates": "https://galx.ai/templates",
+    "benchmarks": "https://galx.ai/benchmarks",
+    "benchmarks_json": "https://galx.ai/benchmarks.json",
+    "opensearch_xml": "https://galx.ai/opensearch.xml",
+    "solutions": "https://galx.ai/solutions",
+    "free_tools": "https://galx.ai/tools",
+    "migrations": "https://galx.ai/migrate",
+    "comparisons": "https://galx.ai/alternatives",
+    "glossary": "https://galx.ai/glossary",
+    "blog": "https://galx.ai/blog",
+    "playable_microapps": "https://galx.ai/discover/apps",
+    "llms_txt": "https://galx.ai/llms.txt",
+    "llms_full_txt": "https://galx.ai/llms-full.txt",
+    "sitemap_xml": "https://galx.ai/sitemap.xml"
+  }
+}

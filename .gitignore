@@ -1,0 +1,188 @@
+# ==============================================================================
+# Build Artifacts, Caches & Dependencies
+# ==============================================================================
+/target
+/crates/meow-joy/target/
+crates/*/target/
+/frontend/node_modules
+/frontend/dist
+/node_modules
+**/.vite/
+**/.cache/
+**/*.tsbuildinfo
+/coverage
+**/coverage/
+*.lcov
+*.profraw
+*.profdata
+*.wasm.map
+
+# ==============================================================================
+# Internal Unmasked Vault, Agent Tooling & Proprietary Methodology Firewall
+# (Preserved locally in this environment; never tracked in public open-source Git)
+# ==============================================================================
+/.internal/
+/.agents/
+/.claude/
+/.cursor/
+/.clinerules/
+/.gemini/
+/.windsurf/
+/.vscode/
+/.dietcode/
+/.mcp.json
+/.joy/
+/.ruby-lsp/
+/CLAUDE.md
+/GEMINI.md
+
+# Internal executive orders, commissions, incident dossiers & hardening ledgers
+/meow96-EO-*.md
+/meow96-Commission-*.md
+/workflows/
+/spec/commerce-parity.matrix.json
+/crates/meow-joy/docs/
+/docs/breakwater/
+/docs/PRESSURE_COOKER_DOSSIER.md
+/docs/PARITY_AND_ZENITH_PASSES.md
+/docs/STAKEHOLDER_HANDOFF.md
+/docs/adr/0006-*.md
+/docs/adr/0007-*.md
+/docs/adr/0008-*.md
+/docs/playbooks/PB-004-*.md
+/docs/postmortems/PM-004-*.md
+**/*_HANDOFF.md
+**/*_HANDOFF_DOCKET.md
+**/*_DOSSIER.md
+**/PRESSURE-COOKER*.md
+**/PRESSURE-COOKER*.MD
+**/PRESSURE_COOKER*.md
+**/PRESSURE_COOKER*.MD
+
+# ==============================================================================
+# Local Runtime State, Databases, Dumps & Snapshots
+# ==============================================================================
+/.joy-state
+/.data
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+*.db-wal
+*.db-shm
+*.dump
+*.bak
+*.backup
+*.snapshot.v4.json
+*.snapshot.json
+
+# ==============================================================================
+# Cloudflare / Wrangler / Miniflare / cf CLI State & Secrets
+# ==============================================================================
+/.wrangler
+.wrangler/
+**/.wrangler/
+.dev.vars
+.dev.vars.*
+**/.dev.vars
+**/.dev.vars.*
+!.dev.vars.example
+.mf/
+**/.mf/
+.cf/
+**/.cf/
+.cloudflare/
+**/.cloudflare/
+.cloudflared/
+**/.cloudflared/
+cloudflared*.log
+cloudflare.ini
+wrangler.local.*
+wrangler.*.local.*
+wrangler.secrets*
+wrangler-secrets*
+wrangler-account.json
+r2-credentials*
+*.d1.sql
+d1-export*.sql
+*.secrets.json
+*.secrets.toml
+*.secrets.yaml
+*.secrets.yml
+cloudflare/dist/
+**/worker-configuration.d.ts.local
+
+# ==============================================================================
+# Environment Files, Tokens, Credentials, Keys & Certificates
+# ==============================================================================
+.env
+.env.*
+*.env
+*.env.*
+!.env.example
+!.env.sample
+!.env.template
+.npmrc
+.pypirc
+.netrc
+.docker/
+id_rsa*
+id_ed25519*
+id_ecdsa*
+id_dsa*
+*.pem
+*.key
+*.der
+*.csr
+*.p12
+*.pfx
+*.crt
+*.cer
+*.jwk
+*.jwks
+*.keystore
+*.truststore
+*.gpg
+*.asc
+*.secret
+*.secrets
+*.credentials
+credentials.json
+service-account*.json
+*-credentials.json
+stripe*.local.*
+secrets/
+**/secrets/
+private/
+**/private/
+
+# ==============================================================================
+# Package / Debug Logs & Crash Dumps
+# ==============================================================================
+*.log
+wrangler-*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+core.[0-9]*
+*.stackdump
+
+# ==============================================================================
+# OS, Editor & Temporary Scratch Artifacts
+# ==============================================================================
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+.idea/
+*.tmp
+*.temp
+tmp/

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": [
+    "/assets/*",
+    "/fonts/*",
+    "/landing/*",
+    "/mascots/*",
+    "/images/*",
+    "/app-icons/*",
+    "/favicon*",
+    "/robots.txt",
+    "/sitemap*.xml",
+    "/manifest.webmanifest"
+  ]
+}

@@ -1,0 +1,14 @@
+MEOW96 — Sovereign Multi-Tenant Commerce Kernel
+Copyright 2026 HEAV3NS & MEOW96 Contributors
+
+This product includes software developed under the Apache License, Version 2.0
+(see LICENSE).
+
+Component Attributions:
+- Rust Commerce Kernel (`src/`), Cloudflare Edge Workers/D1/DO (`cloudflare/`),
+  and Multi-Tenant React 19 Web Application (`frontend/`): Apache-2.0.
+- Embedded `meow-joy` governance crate (`crates/meow-joy`): Apache-2.0.
+- Optional SQLite persistence uses `rusqlite` with bundled SQLite (Public Domain).
+- Optional payment provider integration interacts with Stripe APIs strictly over
+  standard HTTPS/JSON and HMAC webhook verification; no proprietary Stripe SDK
+  code is bundled.

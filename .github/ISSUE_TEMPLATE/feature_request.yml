@@ -1,0 +1,28 @@
+# [LAYER: UI]
+name: Feature Request / RFC
+description: Propose a new commerce capability, I* adapter, edge optimization, or UI enhancement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement & Ceiling
+      description: What real commerce, scale, or operational limitation does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Design
+      description: Specify the target Joyzoning layer (`PLUMBING`/`DOMAIN`/`INFRASTRUCTURE`/`CORE`/`UI`) or runtime (`cloudflare/`, `frontend/`) and `I*` trait contracts.
+    validations:
+      required: true
+  - type: checkboxes
+    id: invariants
+    attributes:
+      label: Architectural Alignment
+      options:
+        - label: Preserves strict 5-Zone Joyzoning (`0%` I/O in `DOMAIN`)
+        - label: Preserves integer `Money` (`0¢` drift) and inventory conservation invariants
+        - label: Preserves `constrained` and `micro-edge` feature-flag builds

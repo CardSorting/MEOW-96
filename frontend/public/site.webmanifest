@@ -1,0 +1,16 @@
+{
+  "name": "GALX — Independent Storefronts, Direct Stripe Payouts",
+  "short_name": "GALX",
+  "description": "Own your branded storefront on galx.ai or your custom domain. Sell physical goods, local pickup, digital downloads, and memberships with 0%–2% direct fees.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

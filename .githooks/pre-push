@@ -1,0 +1,26 @@
+#!/usr/bin/env sh
+# [LAYER: INFRASTRUCTURE]
+# Blocks accidental direct pushes to the public open-source remote (`CardSorting/MEOW-96`)
+# from local internal development branches. Always publish publicly via `node bin/publish-public.mjs`
+# so public-surface verification and clean history guarantees run fail-closed.
+set -e
+
+REMOTE_NAME="${1:-}"
+REMOTE_URL="${2:-}"
+
+case "$REMOTE_NAME:$REMOTE_URL" in
+  *:*"MEOW-96"*|*:*"meow-96"*)
+    if [ "${MEOW96_ALLOW_PUBLIC_PUSH:-0}" != "1" ]; then
+      echo "======================================================================" >&2
+      echo "  [PRE-PUSH BLOCKED] Direct push to public remote ($REMOTE_NAME) refused!" >&2
+      echo "  Keep full internal history locally on 'main' / 'internal-main'." >&2
+      echo "  To publish cleanly to public CardSorting/MEOW-96, run:" >&2
+      echo "    npm run publish:public:dry" >&2
+      echo "    node bin/publish-public.mjs --mode squash-release --remote origin --push" >&2
+      echo "======================================================================" >&2
+      exit 1
+    fi
+    ;;
+esac
+
+node bin/verify-public-surface.mjs

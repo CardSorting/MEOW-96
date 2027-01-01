@@ -1,0 +1,26 @@
+# MEOW96 Code Ownership Map (5-Zone Joyzoning & Multi-Runtime)
+# Replace `@heav3ns-maintainers` with team handles when enabling branch protection.
+
+# Default repository stewardship
+*                                        @heav3ns-maintainers
+
+# Constitution, Security, ADRs & Governance
+/docs/CONSTITUTION.md                    @heav3ns-maintainers
+/docs/adr/                               @heav3ns-maintainers
+/stability.config.json                   @heav3ns-maintainers
+/SECURITY.md                             @heav3ns-maintainers
+
+# Live Exposure Controls & Ledger Integrity
+/src/domain/breakwater*                  @heav3ns-maintainers
+/src/core/breakwater*                    @heav3ns-maintainers
+/src/infrastructure/sqlite_store/        @heav3ns-maintainers
+/src/infrastructure/snapshot_store.rs    @heav3ns-maintainers
+/src/infrastructure/stripe_sandbox.rs    @heav3ns-maintainers
+
+# Cloudflare Edge & React 19 Storefront
+/cloudflare/                             @heav3ns-maintainers
+/frontend/                               @heav3ns-maintainers
+
+# Embedded MEOW-JOY Governance & CI
+/crates/meow-joy/                        @heav3ns-maintainers
+/.github/workflows/                      @heav3ns-maintainers

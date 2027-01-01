@@ -1,0 +1,47 @@
+<!-- [LAYER: UI] -->
+# Security Best Practices
+
+<p align="center">
+  <a href="README.md">Docs Hub</a> ·
+  <a href="OPERATIONS.md">Operations</a> ·
+  <a href="CONSTITUTION.md">Constitution</a> ·
+  <a href="adr/0004-non-hol-outbox-dns-rebinding-ssrf-and-stripe-sandbox.md">ADR-0004</a> ·
+  <a href="postmortems/PM-002-outbox-hol-blocking-and-dns-rebinding-ssrf.md">PM-002</a>
+</p>
+
+Security model, default-`\$0` live exposure controls, Direct-Liability Connect, and defense-in-depth perimeter controls for **MEOW96**.
+
+---
+
+## 1. Defense-in-Depth Perimeter Summary
+
+| Boundary | Control Implemented | Enforcing Module |
+| :--- | :--- | :--- |
+| **Default `\$0` Live Exposure Controls** | Live payments OFF by default (`global_live_payments_enabled = false`, `global_budget_minor = 0`); `PlatformAdmin`-only audited pilot activation; atomic global/group/seller/order exposure reservation across SQLite WAL & `BreakwaterExposureDO`; `sk_live_*` fail-closed boot guard (`validate_live_serve_safety`) | [`src/core/commerce_breakwater.rs`](../src/core/commerce_breakwater.rs) · [`src/main.rs`](../src/main.rs) · [`cloudflare/src/breakwater_do.ts`](../cloudflare/src/breakwater_do.ts) |
+| **Direct-Liability Connect & Risk Controls** | Zero `type=express` accounts; `create_direct_liability_connect_account` (`controller[losses][payments]=stripe`, `controller[fees][payer]=account`); mandatory 3DS2 (`request_three_d_secure=any`); zero platform-only fallback; platform payouts blocked on `DirectChargeVerified`; unapproved live seller listing caps & configurable reserve/hold controls | [`src/infrastructure/stripe_sandbox.rs`](../src/infrastructure/stripe_sandbox.rs) · [`src/core/commerce_payouts.rs`](../src/core/commerce_payouts.rs) · [`src/core/commerce_kernel.rs`](../src/core/commerce_kernel.rs) |
+| **Multi-Tenant RBAC, Connect Lock & 1-Strike Quarantine** | Explicit `Principal`/`TenantRole`/`Permission` checks; Connect onboarding cannot self-attest payout readiness; Live disputes, store credit & gift-card issuance restricted; immediate 1-strike quarantine + suspension on `DisputeOpened`, `DisputeLost`, `TransferReversalFailed`, and verified self-purchase; cross-tenant `transfer_stock` blocked in `CORE` | [`src/domain/tenant/mod.rs`](../src/domain/tenant/mod.rs) · [`src/core/commerce_routes.rs`](../src/core/commerce_routes.rs) · [`src/core/commerce_breakwater_webhook.rs`](../src/core/commerce_breakwater_webhook.rs) |
+| **Deadlock-Free Money Concurrency Serialization** | `money_locks: StripedLocks<64>` serializes refunds, RMAs (`lock_keys_ordered([rma, refund])` + `refund_order_locked` — zero `1/64` self-deadlock), payouts, gift-card redemptions, buyer self-cancels, address/fulfillment updates, payment webhooks, and per-buyer/per-tenant promo checkouts; restock runs strictly post-refund | [`src/core/commerce_checkout.rs`](../src/core/commerce_checkout.rs) · [`src/core/commerce_settlement.rs`](../src/core/commerce_settlement.rs) · [`src/core/commerce_returns.rs`](../src/core/commerce_returns.rs) · [`src/core/commerce_self_service.rs`](../src/core/commerce_self_service.rs) |
+| **Single-Use Intent Binding & Split-Tender Anti-Laundering** | `payment_intent_id` pinned strictly to `(owner_scope, single-use order_id, active status)` across Live & TestSandbox; `Order::gateway_refunded_minor` + `build_order_refund_legs_split` cap gateway refunds at `remaining_gateway_refundable_minor()` and return store credit to `StoreCreditLiability`; `Failed`/`Voided` webhooks restore debited store credit | [`src/core/commerce_breakwater_admission.rs`](../src/core/commerce_breakwater_admission.rs) · [`src/domain/order/mod.rs`](../src/domain/order/mod.rs) · [`src/domain/ledger/mod.rs`](../src/domain/ledger/mod.rs) |
+| **Inbound Payment & Exposure Webhooks** | Cryptographic verification for Stripe (`t=,v1=`), NOWPayments (HMAC-SHA512), Adyen (HMAC-SHA256) & MEOW96 (HMAC-SHA256); `±300s` replay window enforced on all providers; raw events persisted before ack; negative `amount_minor` rejected; `256 KiB` body cap; late post-stop capture forces `FulfillmentStatus::SuspendedHold` | [`src/core/commerce_settlement.rs`](../src/core/commerce_settlement.rs) · [`src/ui/breakwater_api.rs`](../src/ui/breakwater_api.rs) |
+| **Outbound Webhook SSRF & IP-Literal / DNS-Rebinding Guard** | Requires `https://`, rejects whitespace/control chars, embedded `@` credentials, and query/fragment authority smuggling; enforces zero-alloc RFC `IpAddr` + trailing-dot + non-canonical octal/hex/short IPv4 blocking in `validate_webhook_target_url_str`, explicit WHATWG-parsed IP-literal blocking in `deliver_to_endpoint`, `Policy::none()` zero redirects, and connect-time `SsrfSafeDnsResolver` filtering | [`src/domain/fulfillment/webhooks.rs`](../src/domain/fulfillment/webhooks.rs) · [`src/infrastructure/outbox_dispatcher.rs`](../src/infrastructure/outbox_dispatcher.rs) |
+| **Zero-Plaintext Credentials & At-Rest Hygiene** | Bearer tokens SHA-256 hashed at rest (`TenantRegistryStore` & `SqliteTenantStore`); webhook secrets redacted in HTTP JSON; BYOC carrier keys, gift-card codes & driver tokens store hashes + `last4` only; SQLite DB & `FileSnapshotStore` enforce `0o600` perms, `PRAGMA secure_delete = ON`, unique temp path & `64 MiB` cap | [`src/infrastructure/tenant_store.rs`](../src/infrastructure/tenant_store.rs) · [`src/infrastructure/sqlite_store/mod.rs`](../src/infrastructure/sqlite_store/mod.rs) · [`src/infrastructure/snapshot_store.rs`](../src/infrastructure/snapshot_store.rs) |
+| **HTTP Origin Hardening & Rate Limits** | `1 MiB` `DefaultBodyLimit`; `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, HSTS (`2y`), `CSP: default-src 'none'`, `Permissions-Policy`; sanitized `extract_client_ip`; `X-Guest-Token` validated (`6..=128` chars `[A-Za-z0-9._:-]`); SRE endpoints & Live `/api/v1/extensions/*` writes auth-gated; rate limits on checkout, payment-intents, gift cards, tracking, recovery, routes, returns & cart mutations; Cart `MAX_LINES` (`50`), `MAX_LINE_QTY` (`999`), `<= 10` promos & currency parity | [`src/ui/router.rs`](../src/ui/router.rs) · [`src/ui/error_map.rs`](../src/ui/error_map.rs) · [`src/core/commerce_cart.rs`](../src/core/commerce_cart.rs) |
+| **Cloudflare Edge & Durable Object Hardening** | `canonicalizeEdgePath` + segment re-encoding (`encodeCanonicalPath`) governs all route matching & origin forwarding; decoded `%23`/`%3F`/traversal smuggling fails closed (`400`) on both Worker and Pages proxy (`/v1` prefix locked); legacy payment routes fail closed (`503`); public ingress strips spoofed `x-internal-secret`; 2-tier L1/PoP cache bypasses authenticated/cookie traffic and purges synchronously on mutations; SHA-256 hashed Bearer cache keys; `403`/`404`/`409` edge cart purge; `CommerceCoordinationDO` O(1) bounded eviction; `BreakwaterExposureDO` `Number.isSafeInteger` + ISO currency checks | [`cloudflare/src/worker.ts`](../cloudflare/src/worker.ts) · [`cloudflare/src/edge_cache.ts`](../cloudflare/src/edge_cache.ts) · [`cloudflare/src/coordination_do.ts`](../cloudflare/src/coordination_do.ts) · [`cloudflare/src/breakwater_do.ts`](../cloudflare/src/breakwater_do.ts) |
+| **Financial & Inventory Integrity** | Integer `Money`, Hamilton largest-remainder (`drift_minor = 0`), SHA-256 hash-chained ledger (`50,000`-entry read cap — zero 500-entry balance truncation), duplicate RMA `line_id` rejection, unpaid shipping-label block, atomic `BEGIN IMMEDIATE` holds | [`src/domain/ledger/mod.rs`](../src/domain/ledger/mod.rs) · [`src/infrastructure/ledger_store.rs`](../src/infrastructure/ledger_store.rs) · [`src/core/commerce_shipping.rs`](../src/core/commerce_shipping.rs) |
+| **Static Security & Public Exposure Guardrails** | `npm run trust:scan` (native `MEOW-JOY` security scan) + `npm run verify:public` (zero-leak exposure firewall) | [`bin/meow-joy.mjs`](../bin/meow-joy.mjs) · [`bin/verify-public-surface.mjs`](../bin/verify-public-surface.mjs) |
+
+---
+
+## 2. Operational Security Rules
+
+1. **Keep Live Seller Payments OFF (`\$0`) by default** — never activate a pilot without written operator authorization, funded risk capital, and (for Direct Charges) written Stripe confirmation of `controller[losses][payments]=stripe`.
+2. **Never set `allow_loopback_for_tests: true` in production** — it exists strictly for local loopback integration tests in [`tests/convergence_production_suite.rs`](../tests/convergence_production_suite.rs).
+3. **Never run `sk_live_*` without durable SQLite & internal auth** — `validate_live_serve_safety` in [`src/main.rs`](../src/main.rs) refuses startup if `sk_live_*` is combined with `MEOW96_TEST_CHECKOUT_ONLY=1`, missing `MEOW96_SQLITE_PATH`, or non-loopback bind without `MEOW96_INTERNAL_SECRET` (`>= 16` chars).
+4. **Never commit `.env`, `.dev.vars`, `*.sqlite*`, keys, or certs** — enforced by hardened [`.gitignore`](../.gitignore) and scanned on every `npm run trust:scan` and `npm run verify:public`.
+5. **Never blindly retry `PaymentStatus::Ambiguous` (`HTTP 202`)** — reconcile via signed webhook or `POST /api/v1/breakwater/reconcile/reservation` first.
+6. **Never nest `StripedLocks::lock_key()` calls on `money_locks`** — always acquire multi-key locks in one `lock_keys_ordered(...)` call to make `1/64` stripe-collision self-deadlocks structurally impossible.
+7. **Re-run security gates after every security, payment, or adapter change**:
+   ```bash
+   npm run verify:public
+   npm run trust:scan
+   ```

@@ -1,0 +1,136 @@
+{
+  "schemaVersion": "1.0.0",
+  "description": "Public Fixed-Floor Architectural & Verification Gates for MEOW96",
+  "fixedFloors": {
+    "maxUnboundedState": 0,
+    "maxBoundaryViolations": 0,
+    "maxTrustBlockingFindings": 0,
+    "minRotIndexPct": 100.0,
+    "minDoctorPassPillars": 3,
+    "maxJoyzoningBlockingViolations": 0,
+    "maxSrcFileLines": 1000
+  },
+  "capabilities": [
+    {
+      "id": "GATE-01",
+      "pass": 1,
+      "name": "Fixed-Floor Architectural Sovereignty (0 Boundary Violations, 0 Unbounded State, <=1000L Tier-1 src/)",
+      "checks": [
+        { "kind": "file_contains", "path": "src/core/commerce_kernel.rs", "pattern": "BoundedOrderHoldMap" },
+        { "kind": "arch_metric", "metric": "unbounded_state", "max": 0 },
+        { "kind": "arch_metric", "metric": "boundary_violations", "max": 0 }
+      ]
+    },
+    {
+      "id": "GATE-02",
+      "pass": 1,
+      "name": "Full Cart Line CRUD, Live Promo Validation & Anti-Enumeration Order Self-Service",
+      "checks": [
+        { "kind": "file_contains", "path": "src/ui/router.rs", "pattern": "/api/v1/stores/:slug/cart/items/:product_id" },
+        { "kind": "file_contains", "path": "src/ui/router.rs", "pattern": "/api/v1/stores/:slug/promotions/validate" },
+        { "kind": "file_contains", "path": "src/ui/router.rs", "pattern": "/api/v1/stores/:slug/orders/:order_id/tracking" },
+        { "kind": "file_contains", "path": "src/ui/router.rs", "pattern": "/api/v1/stores/:slug/orders/:order_id/customer-cancel" }
+      ]
+    },
+    {
+      "id": "GATE-03",
+      "pass": 1,
+      "name": "64-Stripe Inventory Conservation & Integer Hamilton Zero-Drift Ledger",
+      "checks": [
+        { "kind": "file_contains", "path": "src/infrastructure/inventory_store.rs", "pattern": "StripedLocks" },
+        { "kind": "file_contains", "path": "src/domain/money/mod.rs", "pattern": "allocate_proportional" },
+        { "kind": "file_contains", "path": "src/domain/ledger/mod.rs", "pattern": "build_order_refund_legs_split" }
+      ]
+    },
+    {
+      "id": "GATE-04",
+      "pass": 2,
+      "name": "Priority Fair Checkout Admission, 6-Lane Adaptive Bulkheads & Economic Containment",
+      "checks": [
+        { "kind": "file_contains", "path": "src/core/checkout_admission.rs", "pattern": "ExpressSettling" },
+        { "kind": "file_contains", "path": "src/core/bulkhead.rs", "pattern": "WorkloadIsolationEngine" },
+        { "kind": "file_contains", "path": "src/domain/security/mod.rs", "pattern": "EconomicContainmentPolicy" }
+      ]
+    },
+    {
+      "id": "GATE-05",
+      "pass": 2,
+      "name": "SQLite WAL Read/Write Split Pool, Group-Commit & Multi-Tenant WAL Pods",
+      "checks": [
+        { "kind": "file_contains", "path": "src/infrastructure/sqlite_store/group_commit.rs", "pattern": "BEGIN IMMEDIATE" },
+        { "kind": "file_contains", "path": "src/infrastructure/sqlite_store/sharded.rs", "pattern": "SqlitePodCluster" },
+        { "kind": "file_contains", "path": "src/infrastructure/snapshot_store.rs", "pattern": "FileSnapshotStore" }
+      ]
+    },
+    {
+      "id": "GATE-06",
+      "pass": 2,
+      "name": "Non-HoL Webhook Outbox, Connect-Time DNS-Rebinding SSRF Guard & Multi-Provider HMAC",
+      "checks": [
+        { "kind": "file_contains", "path": "src/infrastructure/outbox_dispatcher.rs", "pattern": "SsrfSafeDnsResolver" },
+        { "kind": "file_contains", "path": "src/domain/fulfillment/webhooks.rs", "pattern": "validate_webhook_target_url" },
+        { "kind": "file_contains", "path": "src/plumbing/crypto.rs", "pattern": "verify_stripe_signature" }
+      ]
+    },
+    {
+      "id": "GATE-07",
+      "pass": 3,
+      "name": "Default-$0 Live Payment Exposure Controls, Fail-Closed Live Boot Guard & Direct-Liability Connect",
+      "checks": [
+        { "kind": "file_contains", "path": "src/domain/interfaces/breakwater.rs", "pattern": "pub trait IBreakwaterStore" },
+        { "kind": "file_contains", "path": "src/infrastructure/stripe_sandbox.rs", "pattern": "create_direct_liability_connect_account" },
+        { "kind": "file_contains", "path": "src/main.rs", "pattern": "validate_live_serve_safety" }
+      ]
+    },
+    {
+      "id": "GATE-08",
+      "pass": 3,
+      "name": "Returns (RMA), Store-Credit Wallet, Gift Cards, Payouts, Tax Preview & Digital Entitlements",
+      "checks": [
+        { "kind": "file_contains", "path": "src/core/commerce_returns.rs", "pattern": "refund_order_locked" },
+        { "kind": "file_contains", "path": "src/domain/order/receipt.rs", "pattern": "build_order_receipt" },
+        { "kind": "file_contains", "path": "src/domain/fulfillment/entitlements.rs", "pattern": "DigitalEntitlement" }
+      ]
+    },
+    {
+      "id": "GATE-09",
+      "pass": 3,
+      "name": "Fulfillment, BYOC Shipping, Local Commerce 2-Opt Routes, Bundles & Order Support Notes",
+      "checks": [
+        { "kind": "file_contains", "path": "src/domain/fulfillment/routes.rs", "pattern": "optimize_stop_sequence" },
+        { "kind": "file_contains", "path": "src/domain/catalog/bundles.rs", "pattern": "ProductBundle" },
+        { "kind": "file_contains", "path": "src/ui/router.rs", "pattern": "/api/v1/stores/:slug/bundles" }
+      ]
+    },
+    {
+      "id": "GATE-10",
+      "pass": 4,
+      "name": "Cloudflare 16-Shard Edge Ring, 2-Tier PoP Cache, Exposure DO & Consolidated D1 Migrations",
+      "checks": [
+        { "kind": "file_contains", "path": "cloudflare/src/worker.ts", "pattern": "canonicalizeEdgePath" },
+        { "kind": "file_contains", "path": "cloudflare/src/edge_cache.ts", "pattern": "caches" },
+        { "kind": "file_contains", "path": "cloudflare/src/breakwater_do.ts", "pattern": "BreakwaterExposureDO" }
+      ]
+    },
+    {
+      "id": "GATE-11",
+      "pass": 4,
+      "name": "Multi-Tier Constrained Packaging, Mechanical Zero-Alloc Proof Gate & React 19 Cart Kernel",
+      "checks": [
+        { "kind": "file_contains", "path": "src/domain/resource_profile.rs", "pattern": "ResourceBudgetProfile" },
+        { "kind": "file_contains", "path": "tests/reap_zero_alloc_gate.rs", "pattern": "CountingAlloc" },
+        { "kind": "file_contains", "path": "frontend/src/lib/cartKernel.ts", "pattern": "ClientCartKernel" }
+      ]
+    },
+    {
+      "id": "GATE-12",
+      "pass": 5,
+      "name": "Public Documentation Sovereignty & Zero-Leak Exposure Firewall",
+      "checks": [
+        { "kind": "file_contains", "path": "bin/verify-public-surface.mjs", "pattern": "FORBIDDEN_PUBLIC_PATH_PATTERNS" },
+        { "kind": "file_contains", "path": "bin/publish-public.mjs", "pattern": "runSquashRelease" },
+        { "kind": "file_contains", "path": "docs/README.md", "pattern": "Diátaxis" }
+      ]
+    }
+  ]
+}

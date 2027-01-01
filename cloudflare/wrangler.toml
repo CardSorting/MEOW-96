@@ -1,0 +1,49 @@
+# [LAYER: INFRASTRUCTURE]
+name = "meow96-commerce-edge"
+main = "src/worker.ts"
+compatibility_date = "2026-01-15"
+preview_urls = false
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+MEOW96_ENV = "production"
+MEOW96_COORD_SHARDS = "16"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "meow96-commerce-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[[kv_namespaces]]
+binding = "CART_CACHE"
+id = "00000000000000000000000000000000"
+
+[[r2_buckets]]
+binding = "COMMERCE_BUCKET"
+bucket_name = "meow96-commerce-artifacts"
+
+[[durable_objects.bindings]]
+name = "COORDINATION_DO"
+class_name = "CommerceCoordinationDO"
+
+[[durable_objects.bindings]]
+name = "BREAKWATER_DO"
+class_name = "BreakwaterExposureDO"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["CommerceCoordinationDO"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["BreakwaterExposureDO"]
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
+
+[triggers]
+crons = ["0 * * * *"]

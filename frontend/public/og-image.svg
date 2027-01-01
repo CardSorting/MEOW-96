@@ -1,0 +1,23 @@
+<!-- [LAYER: UI] -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="GALX — Independent Storefronts, Direct Stripe Payouts">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#09090b" />
+      <stop offset="58%" stop-color="#1e1b4b" />
+      <stop offset="100%" stop-color="#312e81" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#a5b4fc" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <rect x="84" y="84" width="64" height="64" rx="16" fill="#4f46e5" />
+  <path d="M102 106l14-8 14 8-14 8-14-8zm0 10l14 8 14-8m-28 10l14 8 14-8" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="168" y="130" fill="#ffffff" font-family="Helvetica Neue, Arial, sans-serif" font-size="40" font-weight="700" letter-spacing="-0.5">GALX</text>
+  <text x="84" y="264" fill="#ffffff" font-family="Helvetica Neue, Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="-1.5">Own your storefront.</text>
+  <text x="84" y="346" fill="#a5b4fc" font-family="Helvetica Neue, Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="-1.5">Keep more of every sale.</text>
+  <text x="84" y="424" fill="#e0e7ff" font-family="Helvetica Neue, Arial, sans-serif" font-size="28" font-weight="400">Physical · Local · Digital · Memberships · Direct Stripe Payouts</text>
+  <rect x="84" y="476" width="220" height="6" rx="3" fill="url(#accent)" />
+  <text x="84" y="542" fill="#a5b4fc" font-family="Menlo, Monaco, Courier New, monospace" font-size="26" font-weight="600">galx.ai</text>
+</svg>
